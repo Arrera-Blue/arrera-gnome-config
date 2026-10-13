@@ -1,0 +1,26 @@
+# Saveur 2 : Bureau moderne (Top Bar en haut + Dock flottant au centre)
+
+[org/gnome/shell/extensions/top-bar]
+hide-top-bar=false
+theme='tinted-dark'
+logo-color='colored'
+appindicator-position='right'
+
+[org/gnome/shell/extensions/dock]
+position='bottom'
+always-bar-mode=false
+extend-on-maximize=true
+bar-icons-alignment='center'
+show-activities-button=false
+show-date-menu=false
+show-quick-settings=false
+dark-tiles=false
+island-mode=false
+autohide=false
+theme-mode='expressive'
+
+[org/gnome/shell/extensions/app-menu]
+compact-mode=false
+super-key-opens-launcher=true
+replace-gnome-app-menu=true
+theme-mode='expressive'

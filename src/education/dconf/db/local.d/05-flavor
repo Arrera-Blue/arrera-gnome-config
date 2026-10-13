@@ -1,0 +1,25 @@
+# Saveur 1 : Barre unique inférieure (Windows / Chrome OS)
+
+[org/gnome/shell/extensions/top-bar]
+hide-top-bar=true
+
+[org/gnome/shell/extensions/dock]
+position='bottom'
+always-bar-mode=true
+extend-on-maximize=true
+bar-icons-alignment='left'
+show-activities-button=true
+show-date-menu=true
+show-quick-settings=true
+clock-position='bottom'
+date-format='default'
+dark-tiles=false
+island-mode=false
+autohide=false
+theme-mode='expressive'
+
+[org/gnome/shell/extensions/app-menu]
+compact-mode=true
+super-key-opens-launcher=true
+replace-gnome-app-menu=true
+theme-mode='expressive'

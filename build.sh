@@ -22,13 +22,16 @@ mkdir -p "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}"
 
 cp -r "${ROOT_DIR}/src" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
 cp "${ROOT_DIR}/LICENSE" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
-cp "${ROOT_DIR}/${PACKAGE_NAME}.spec" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
+if [ -f "${ROOT_DIR}/switch_flavor.sh" ]; then
+    cp "${ROOT_DIR}/switch_flavor.sh" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
+fi
+cp "${SPEC_FILE}" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
 
 tar -czf "${BUILD_DIR}/SOURCES/${TARBALL_NAME}.tar.gz" -C "${TMP_ARCHIVE_DIR}" "${TARBALL_NAME}"
 rm -rf "${TMP_ARCHIVE_DIR}"
 
 # Copie du spec file
-cp "${ROOT_DIR}/${PACKAGE_NAME}.spec" "${BUILD_DIR}/SPECS/"
+cp "${SPEC_FILE}" "${BUILD_DIR}/SPECS/${PACKAGE_NAME}.spec"
 
 # Construction RPM et SRPM
 echo "==> Lancement de rpmbuild..."

@@ -1,6 +1,6 @@
 Name:           arrera-gnome-config
 Version:        2026.beta.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Default GNOME configuration and tweaks for Arrera Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/Arrera-Blue/arrera-gnome-config
@@ -25,6 +25,8 @@ Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
 Requires:       gnome-shell-extension-arrera-dock
+Requires:       gnome-shell-extension-arrera-top-bar
+Requires:       gnome-shell-extension-arrera-app-menu
 Requires:       arrera-branding-home
 Requires:       arrera-wallpapers
 
@@ -50,6 +52,8 @@ Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
 Requires:       gnome-shell-extension-arrera-dock
+Requires:       gnome-shell-extension-arrera-top-bar
+Requires:       gnome-shell-extension-arrera-app-menu
 Requires:       arrera-branding-education
 Requires:       arrera-wallpapers
 
@@ -75,6 +79,8 @@ Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
 Requires:       gnome-shell-extension-arrera-dock
+Requires:       gnome-shell-extension-arrera-top-bar
+Requires:       gnome-shell-extension-arrera-app-menu
 Requires:       arrera-branding-enterprise
 Requires:       arrera-wallpapers
 
@@ -112,6 +118,12 @@ for edition in home education enterprise; do
         cp "src/${edition}/firefox/policies.json" "%{buildroot}%{_sysconfdir}/firefox/policies/policies.json.${edition}"
     fi
 done
+
+# 3. Utilitaire de changement de saveur
+mkdir -p %{buildroot}%{_bindir}
+install -m 0755 switch_flavor.sh %{buildroot}%{_bindir}/switch_flavor
+ln -sf switch_flavor %{buildroot}%{_bindir}/switch-flavor
+ln -sf switch_flavor %{buildroot}%{_bindir}/arrera-switch-flavor
 
 %post home
 if [ -x /usr/bin/dconf ]; then
@@ -169,20 +181,34 @@ fi
 # ==============================================================================
 %files home
 %license LICENSE
+%{_bindir}/switch_flavor
+%{_bindir}/switch-flavor
+%{_bindir}/arrera-switch-flavor
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.home
 %config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.home
 
 %files education
 %license LICENSE
+%{_bindir}/switch_flavor
+%{_bindir}/switch-flavor
+%{_bindir}/arrera-switch-flavor
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.education
 %config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.education
 
 %files enterprise
 %license LICENSE
+%{_bindir}/switch_flavor
+%{_bindir}/switch-flavor
+%{_bindir}/arrera-switch-flavor
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.enterprise
 %config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.enterprise
 
 %changelog
+* Fri Oct 09 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-5
+- Add switch_flavor command in /usr/bin with aliases (switch-flavor, arrera-switch-flavor)
+- Require gnome-shell-extension-arrera-top-bar and gnome-shell-extension-arrera-app-menu across all editions
+- Set default desktop flavor: Flavor 2 (Modern desktop) for Home and Enterprise, Flavor 1 (Windows/ChromeOS) for Education
+
 * Thu Oct 01 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-4
 - Configure edition-specific background logos from arrera-branding
 - Explicitly require arrera-branding-<edition> for each package
