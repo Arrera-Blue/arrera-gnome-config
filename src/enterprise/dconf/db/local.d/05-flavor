@@ -2,25 +2,36 @@
 
 [org/gnome/shell/extensions/top-bar]
 hide-top-bar=false
-theme='tinted-dark'
-logo-color='colored'
+theme='vanilla'
+invisible-elements-color='auto'
 appindicator-position='right'
+logo-color='colored'
+launch-custom-app=false
+custom-app-id=''
+keep-activities-button=false
 
 [org/gnome/shell/extensions/dock]
 position='bottom'
-always-bar-mode=false
+autohide=true
 extend-on-maximize=true
+always-bar-mode=false
 bar-icons-alignment='center'
-show-activities-button=false
-show-date-menu=false
+icon-size='medium'
+theme-mode='expressive'
 show-quick-settings=false
+show-date-menu=false
+show-activities-button=false
+logo-color='colored'
+clock-position='top'
+date-format='default'
 dark-tiles=false
 island-mode=false
-autohide=false
-theme-mode='expressive'
+vertical-alignment='top'
+disable-overview-at-startup=false
 
 [org/gnome/shell/extensions/app-menu]
 compact-mode=false
 super-key-opens-launcher=true
 replace-gnome-app-menu=true
 theme-mode='expressive'
+menu-position='center'

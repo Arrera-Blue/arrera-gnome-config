@@ -22,9 +22,6 @@ mkdir -p "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}"
 
 cp -r "${ROOT_DIR}/src" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
 cp "${ROOT_DIR}/LICENSE" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
-if [ -f "${ROOT_DIR}/switch_flavor.sh" ]; then
-    cp "${ROOT_DIR}/switch_flavor.sh" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
-fi
 cp "${SPEC_FILE}" "${TMP_ARCHIVE_DIR}/${TARBALL_NAME}/"
 
 tar -czf "${BUILD_DIR}/SOURCES/${TARBALL_NAME}.tar.gz" -C "${TMP_ARCHIVE_DIR}" "${TARBALL_NAME}"
@@ -37,6 +34,7 @@ cp "${SPEC_FILE}" "${BUILD_DIR}/SPECS/${PACKAGE_NAME}.spec"
 echo "==> Lancement de rpmbuild..."
 rpmbuild -ba \
     --define "_topdir ${BUILD_DIR}" \
+    --define "_tmppath /tmp" \
     "${BUILD_DIR}/SPECS/${PACKAGE_NAME}.spec"
 
 # Récupération des RPMs générés dans output/
