@@ -124,6 +124,27 @@ if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
         fi
     done
 fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
+
+%transfiletriggerin home -- /usr/lib64/firefox /usr/lib/firefox
+if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
+    for dist_dir in /usr/lib64/firefox/distribution /usr/lib/firefox/distribution; do
+        if [ -d "$dist_dir" ]; then
+            cp -f %{_sysconfdir}/firefox/policies/policies.json "$dist_dir/policies.json" 2>/dev/null || :
+        fi
+    done
+fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
 
 %postun home
 if [ -x /usr/bin/dconf ]; then
@@ -141,6 +162,27 @@ if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
         fi
     done
 fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
+
+%transfiletriggerin education -- /usr/lib64/firefox /usr/lib/firefox
+if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
+    for dist_dir in /usr/lib64/firefox/distribution /usr/lib/firefox/distribution; do
+        if [ -d "$dist_dir" ]; then
+            cp -f %{_sysconfdir}/firefox/policies/policies.json "$dist_dir/policies.json" 2>/dev/null || :
+        fi
+    done
+fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
 
 %postun education
 if [ -x /usr/bin/dconf ]; then
@@ -158,6 +200,27 @@ if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
         fi
     done
 fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
+
+%transfiletriggerin enterprise -- /usr/lib64/firefox /usr/lib/firefox
+if [ -f %{_sysconfdir}/firefox/policies/policies.json ]; then
+    for dist_dir in /usr/lib64/firefox/distribution /usr/lib/firefox/distribution; do
+        if [ -d "$dist_dir" ]; then
+            cp -f %{_sysconfdir}/firefox/policies/policies.json "$dist_dir/policies.json" 2>/dev/null || :
+        fi
+    done
+fi
+for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js /usr/lib/firefox/browser/defaults/preferences/firefox-redhat-default-prefs.js; do
+    if [ -f "$pref_file" ]; then
+        sed -i "s|^pref(\"browser.newtabpage.pinned\".*|pref(\"browser.newtabpage.pinned\",           '[]');|g" "$pref_file" 2>/dev/null || :
+        sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
+    fi
+done
 
 %postun enterprise
 if [ -x /usr/bin/dconf ]; then
@@ -170,22 +233,23 @@ fi
 %files home
 %license LICENSE
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.home
-%config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.home
+%config %{_sysconfdir}/firefox/policies/policies.json.home
 
 %files education
 %license LICENSE
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.education
-%config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.education
+%config %{_sysconfdir}/firefox/policies/policies.json.education
 
 %files enterprise
 %license LICENSE
 %config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.enterprise
-%config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.enterprise
+%config %{_sysconfdir}/firefox/policies/policies.json.enterprise
 
 %changelog
 * Sat Nov 14 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-7
 - Replace gnome-shell-extension-arrera-dock, gnome-shell-extension-arrera-top-bar, and gnome-shell-extension-arrera-app-menu with gnome-shell-extension-arrera-desktop
 - Update default desktop flavor and enabled extensions for Arrera Desktop
+- Prevent Fedora start page from reappearing in Firefox after updates via policies.json and RPM file triggers
 
 * Sun Nov 08 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-6
 - Update default desktop flavors for Home, Enterprise, and Education editions

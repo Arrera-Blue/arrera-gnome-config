@@ -2,6 +2,8 @@
   "policies": {
     "DisplayBookmarksToolbar": "never",
     "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
     "FirefoxHome": {
       "Search": true,
       "TopSites": false,
@@ -11,6 +13,16 @@
       "SponsoredPocket": false,
       "Snippets": false,
       "Locked": false
+    },
+    "Preferences": {
+      "browser.startup.homepage": {
+        "Value": "about:home",
+        "Status": "default"
+      },
+      "browser.newtabpage.pinned": {
+        "Value": "[]",
+        "Status": "default"
+      }
     }
   }
 }
