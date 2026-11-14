@@ -1,37 +1,41 @@
-# Saveur 2 : Bureau moderne (Top Bar en haut + Dock flottant au centre)
-
-[org/gnome/shell/extensions/top-bar]
-hide-top-bar=false
-theme='vanilla'
-invisible-elements-color='auto'
-appindicator-position='right'
+# Saveur Arrera Desktop (Bureau moderne)
+[org/gnome/shell/extensions/arrera-desktop]
+# General
+theme-mode='expressive'
 logo-color='colored'
 launch-custom-app=false
 custom-app-id=''
+
+# Top Bar
+topbar-theme='vanilla'
+invisible-elements-color='auto'
+hide-top-bar=false
 keep-activities-button=false
 
-[org/gnome/shell/extensions/dock]
+# Dock
 position='bottom'
-autohide=true
+autohide=false
 extend-on-maximize=true
 always-bar-mode=false
 bar-icons-alignment='center'
 icon-size='medium'
-theme-mode='expressive'
-show-quick-settings=false
-show-date-menu=false
-show-activities-button=false
-logo-color='colored'
-clock-position='top'
-date-format='default'
-dark-tiles=false
 island-mode=false
-vertical-alignment='top'
+vertical-alignment='center'
+show-activities-button=false
+show-date-menu=false
+show-quick-settings=false
+clock-position='bottom'
+date-format='default'
 disable-overview-at-startup=false
 
-[org/gnome/shell/extensions/app-menu]
-compact-mode=false
+# App Launcher
 super-key-opens-launcher=true
 replace-gnome-app-menu=true
-theme-mode='expressive'
+compact-mode=false
 menu-position='center'
+
+# Arrera Spot
+enable-arrera-spot=true
+
+# Gestures
+enable-shake-to-screenshot=false

@@ -1,37 +1,41 @@
-# Saveur 1 : Barre unique inférieure (Windows / Chrome OS)
-
-[org/gnome/shell/extensions/top-bar]
-hide-top-bar=true
-theme='vanilla'
-invisible-elements-color='auto'
-appindicator-position='right'
+# Saveur Arrera Desktop (Education - Barre unique inférieure)
+[org/gnome/shell/extensions/arrera-desktop]
+# General
+theme-mode='expressive'
 logo-color='colored'
 launch-custom-app=false
 custom-app-id=''
+
+# Top Bar
+topbar-theme='vanilla'
+invisible-elements-color='auto'
+hide-top-bar=true
 keep-activities-button=false
 
-[org/gnome/shell/extensions/dock]
+# Dock
 position='bottom'
 autohide=false
-extend-on-maximize=true
+extend-on-maximize=false
 always-bar-mode=true
 bar-icons-alignment='left'
 icon-size='medium'
-theme-mode='expressive'
-show-quick-settings=true
-show-date-menu=true
+island-mode=false
+vertical-alignment='center'
 show-activities-button=false
-logo-color='colored'
+show-date-menu=true
+show-quick-settings=true
 clock-position='bottom'
 date-format='default'
-dark-tiles=false
-island-mode=false
-vertical-alignment='top'
-disable-overview-at-startup=true
+disable-overview-at-startup=false
 
-[org/gnome/shell/extensions/app-menu]
-compact-mode=true
+# App Launcher
 super-key-opens-launcher=true
 replace-gnome-app-menu=true
-theme-mode='expressive'
+compact-mode=true
 menu-position='bottom-left'
+
+# Arrera Spot
+enable-arrera-spot=false
+
+# Gestures
+enable-shake-to-screenshot=false

@@ -1,6 +1,6 @@
 Name:           arrera-gnome-config
 Version:        2026.beta.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Default GNOME configuration and tweaks for Arrera Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/Arrera-Blue/arrera-gnome-config
@@ -24,9 +24,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
-Requires:       gnome-shell-extension-arrera-dock
-Requires:       gnome-shell-extension-arrera-top-bar
-Requires:       gnome-shell-extension-arrera-app-menu
+Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-home
 Requires:       arrera-wallpapers
 
@@ -51,9 +49,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
-Requires:       gnome-shell-extension-arrera-dock
-Requires:       gnome-shell-extension-arrera-top-bar
-Requires:       gnome-shell-extension-arrera-app-menu
+Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-education
 Requires:       arrera-wallpapers
 
@@ -78,9 +74,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
-Requires:       gnome-shell-extension-arrera-dock
-Requires:       gnome-shell-extension-arrera-top-bar
-Requires:       gnome-shell-extension-arrera-app-menu
+Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-enterprise
 Requires:       arrera-wallpapers
 
@@ -189,6 +183,10 @@ fi
 %config(noreplace) %{_sysconfdir}/firefox/policies/policies.json.enterprise
 
 %changelog
+* Sat Nov 14 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-7
+- Replace gnome-shell-extension-arrera-dock, gnome-shell-extension-arrera-top-bar, and gnome-shell-extension-arrera-app-menu with gnome-shell-extension-arrera-desktop
+- Update default desktop flavor and enabled extensions for Arrera Desktop
+
 * Sun Nov 08 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-6
 - Update default desktop flavors for Home, Enterprise, and Education editions
 - Remove switch_flavor utility and related symlinks
