@@ -1,6 +1,6 @@
 Name:           arrera-gnome-config
 Version:        2026.beta.1
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Default GNOME configuration and tweaks for Arrera Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/Arrera-Blue/arrera-gnome-config
@@ -146,6 +146,11 @@ for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-
     fi
 done
 
+%posttrans home
+if [ -x /usr/bin/dconf ]; then
+    /usr/bin/dconf update &>/dev/null || :
+fi
+
 %postun home
 if [ -x /usr/bin/dconf ]; then
     /usr/bin/dconf update &>/dev/null || :
@@ -183,6 +188,11 @@ for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-
         sed -i 's|"https://start.fedoraproject.org/"|"about:home"|g' "$pref_file" 2>/dev/null || :
     fi
 done
+
+%posttrans education
+if [ -x /usr/bin/dconf ]; then
+    /usr/bin/dconf update &>/dev/null || :
+fi
 
 %postun education
 if [ -x /usr/bin/dconf ]; then
@@ -222,6 +232,11 @@ for pref_file in /usr/lib64/firefox/browser/defaults/preferences/firefox-redhat-
     fi
 done
 
+%posttrans enterprise
+if [ -x /usr/bin/dconf ]; then
+    /usr/bin/dconf update &>/dev/null || :
+fi
+
 %postun enterprise
 if [ -x /usr/bin/dconf ]; then
     /usr/bin/dconf update &>/dev/null || :
@@ -232,20 +247,23 @@ fi
 # ==============================================================================
 %files home
 %license LICENSE
-%config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.home
+%config %{_sysconfdir}/dconf/db/local.d/*.home
 %config %{_sysconfdir}/firefox/policies/policies.json.home
 
 %files education
 %license LICENSE
-%config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.education
+%config %{_sysconfdir}/dconf/db/local.d/*.education
 %config %{_sysconfdir}/firefox/policies/policies.json.education
 
 %files enterprise
 %license LICENSE
-%config(noreplace) %{_sysconfdir}/dconf/db/local.d/*.enterprise
+%config %{_sysconfdir}/dconf/db/local.d/*.enterprise
 %config %{_sysconfdir}/firefox/policies/policies.json.enterprise
 
 %changelog
+* Sun Nov 15 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-8
+- Fix extension UUID in 01-extensions (arrera-desktop@linux.arrera-software.fr) so Arrera Desktop is enabled by default on fresh installs
+- Run dconf update in %posttrans to ensure local dconf database is compiled at the end of OS installation transactions
 * Sat Nov 14 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-7
 - Replace gnome-shell-extension-arrera-dock, gnome-shell-extension-arrera-top-bar, and gnome-shell-extension-arrera-app-menu with gnome-shell-extension-arrera-desktop
 - Update default desktop flavor and enabled extensions for Arrera Desktop
