@@ -1,7 +1,7 @@
 # Saveur Arrera Desktop (Bureau moderne)
 [org/gnome/shell/extensions/arrera-desktop]
 # General
-theme-mode='expressive'
+theme-mode='material-expressive'
 logo-color='colored'
 launch-custom-app=false
 custom-app-id=''
@@ -29,13 +29,13 @@ date-format='default'
 disable-overview-at-startup=false
 
 # App Launcher
+app-menu-mode='normal'
 super-key-opens-launcher=true
-replace-gnome-app-menu=true
-compact-mode=false
-menu-position='center'
 
 # Arrera Spot
 enable-arrera-spot=true
 
 # Gestures
 enable-shake-to-screenshot=false
+enable-forge=true
+enable-desktop-icons=false

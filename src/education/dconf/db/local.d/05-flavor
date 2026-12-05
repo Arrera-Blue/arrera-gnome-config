@@ -1,7 +1,7 @@
 # Saveur Arrera Desktop (Education - Barre unique inférieure)
 [org/gnome/shell/extensions/arrera-desktop]
 # General
-theme-mode='expressive'
+theme-mode='material-expressive'
 logo-color='colored'
 launch-custom-app=false
 custom-app-id=''
@@ -18,7 +18,7 @@ autohide=false
 extend-on-maximize=false
 always-bar-mode=true
 bar-icons-alignment='left'
-icon-size='medium'
+icon-size='small'
 island-mode=false
 vertical-alignment='center'
 show-activities-button=false
@@ -26,16 +26,16 @@ show-date-menu=true
 show-quick-settings=true
 clock-position='bottom'
 date-format='default'
-disable-overview-at-startup=false
+disable-overview-at-startup=true
 
 # App Launcher
+app-menu-mode='windows'
 super-key-opens-launcher=true
-replace-gnome-app-menu=true
-compact-mode=true
-menu-position='bottom-left'
 
 # Arrera Spot
 enable-arrera-spot=false
 
 # Gestures
 enable-shake-to-screenshot=false
+enable-forge=false
+enable-desktop-icons=true

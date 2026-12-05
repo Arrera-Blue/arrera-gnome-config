@@ -1,6 +1,6 @@
 Name:           arrera-gnome-config
 Version:        2026.beta.1
-Release:        8%{?dist}
+Release:        11%{?dist}
 Summary:        Default GNOME configuration and tweaks for Arrera Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/Arrera-Blue/arrera-gnome-config
@@ -24,6 +24,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
+Requires:       gnome-shell-extension-desktop-icone
 Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-home
 Requires:       arrera-wallpapers
@@ -49,6 +50,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
+Requires:       gnome-shell-extension-desktop-icone
 Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-education
 Requires:       arrera-wallpapers
@@ -74,6 +76,7 @@ Requires:       gnome-shell-extension-appindicator
 Requires:       gnome-shell-extension-forge
 Requires:       gnome-shell-extension-gpaste
 Requires:       gnome-shell-extension-background-logo
+Requires:       gnome-shell-extension-desktop-icone
 Requires:       gnome-shell-extension-arrera-desktop
 Requires:       arrera-branding-enterprise
 Requires:       arrera-wallpapers
@@ -261,6 +264,14 @@ fi
 %config %{_sysconfdir}/firefox/policies/policies.json.enterprise
 
 %changelog
+* Sat Dec 05 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-9
+- Set boulogne_sur_mer3.jpg as the default desktop and screensaver wallpaper for Home and Education editions
+- Set moon3.jpg as the default desktop and screensaver wallpaper for Enterprise edition
+- Update Arrera Desktop dconf settings (05-flavor) across all editions (Home, Education, Enterprise)
+- Add gnome-shell-extension-desktop-icone dependency across all editions
+- Enable background-logo@fedorahosted.org by default on Enterprise edition only (keep installed on Home and Education)
+- Remove forge@jmmaranan.com from 01-extensions (now managed dynamically by arrera-desktop via enable-forge)
+
 * Sun Nov 15 2026 Arrera Software <contact@arrera.org> - 2026.beta.1-8
 - Fix extension UUID in 01-extensions (arrera-desktop@linux.arrera-software.fr) so Arrera Desktop is enabled by default on fresh installs
 - Run dconf update in %posttrans to ensure local dconf database is compiled at the end of OS installation transactions
